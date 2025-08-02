@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Temperature convert</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 100%;
+        height: 100vh;
+        display: block;
+        padding-top: 50px;
+        background-color: #333;
+        font-family: sans-serif;
+      }
+
+      .container {
+        max-width: 400px;
+        height: auto;
+        margin: 0 auto;
+        background-color: #80c6c6;
+        box-shadow: 0 0 5px #aaa;
+        padding: 5px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+      }
+
+      .container h1 {
+        padding: 20px 0;
+        text-align: center;
+      }
+
+      select,
+      input,
+      button {
+        font-size: 1.1rem;
+        width: 100%;
+        margin: 5px 0;
+        padding: 3px 5px;
+      }
+
+      button {
+        cursor: pointer;
+        font-weight: bold;
+        letter-spacing: 1px;
+        color: #333;
+        background-color: #35eded;
+        padding: 8px;
+        margin-bottom: 20px;
+        border: 0;
+        border-radius: 4px;
+        box-shadow: 0 0 1px #eee;
+      }
+
+      button:hover {
+        background-color: #2effff;
+        box-shadow: 0 0 3px #eee;
+        transition: background-color 0.5s ease-out;
+      }
+
+      option:checked {
+        background-color: #2effff;
+      }
+
+      select:focus {
+        outline: none;
+      }
+
+      input:focus,
+      button:focus {
+        outline-color: #2effff;
+      }
+
+      .output {
+        width: 100%;
+        padding: 10px;
+        background-color: #507777;
+        color: #eee;
+        border-radius: 3px;
+      }
+
+      .output p {
+        font-size: 1.25rem;
+      }
+
+      .output p span {
+        font-weight: bold;
+        font-size: 1.3rem;
+      }
+
+      .author {
+        width: 100%;
+        padding: 10px;
+        text-align: center;
+        color: #eee;
+        font-size: 1.2rem;
+      }
+
+      .author span {
+        cursor: pointer;
+        text-decoration: underline;
+      }
+
+      .author span:hover {
+        color: #2effff;
+        transition: color 0.7s ease-out;
+      }
+
+      .output-error {
+        cursor: not-allowed;
+        width: 100%;
+        height: 30px;
+        margin-bottom: 5px;
+        padding-top: 5px;
+        text-align: center;
+        font-size: 1rem;
+        background-color: #fb3737;
+        color: #eee;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Temperature convert</h1>
+      <select id="select">
+        <option value="default" selected disabled>-select-</option>
+        <option value="celsius">Celsius</option>
+        <option value="fahrenheit">Fahrenheit</option>
+        <option value="kelvin">Kelvin</option>
+      </select>
+      <input id="input-number" type="number" placeholder="Enter number" />
+      <button>Result</button>
+      <div class="output-error">
+        <p>Review</p>
+      </div>
+      <div class="output">
+        <p>Celsius: <span id="celsius">0</span></p>
+        <p>Fahrenheit: <span id="fahrenheit">0</span></p>
+        <p>Kelvin: <span id="kelvin">0</span></p>
+      </div>
+    </div>
+    <p class="author">Made by <span>TonDev</span></p>
+
+    <script>
+      const select = document.querySelector("#select");
+      const inputNum = document.querySelector("#input-number");
+      const btnDisplay = document.querySelector("button");
+
+      const outputCels = document.querySelector("#celsius");
+      const outputFahr = document.querySelector("#fahrenheit");
+      const outputKel = document.querySelector("#kelvin");
+      const outputError = document.querySelector(".output-error p");
+
+      function celsToFahr(currentNumber) {
+        const result = currentNumber * 1.8 + 32;
+        outputFahr.textContent = result.toFixed(2);
+      }
+
+      function celsToKel(currentNumber) {
+        const result = +currentNumber + 273.15;
+        outputKel.textContent = result.toFixed(2);
+      }
+
+      function fahrToCels(currentNumber) {
+        const result = ((currentNumber - 32) * 5) / 9;
+        outputCels.textContent = result.toFixed(2);
+      }
+
+      function fahrToKel(currentNumber) {
+        const result = ((currentNumber - 32) * 5) / 9 + 273.15;
+        outputKel.textContent = result.toFixed(2);
+      }
+
+      function kelToCels(currentNumber) {
+        const result = currentNumber - 273.15;
+        outputCels.textContent = result.toFixed(2);
+      }
+
+      function kelToFahr(currentNumber) {
+        const result = (currentNumber * 9) / 5 - 459.67;
+        outputFahr.textContent = result.toFixed(2);
+      }
+
+      btnDisplay.addEventListener("click", () => {
+        let currentSelect = select.value;
+        let currentNumber = inputNum.value;
+
+        if (
+          currentSelect === "celsius" ||
+          currentSelect === "fahrenheit" ||
+          currentSelect === "kelvin"
+        ) {
+          if (currentSelect === "celsius" && currentNumber) {
+            celsToFahr(currentNumber);
+            celsToKel(currentNumber);
+            outputCels.textContent = currentNumber;
+            outputError.textContent = "Success!";
+          } else if (currentSelect === "fahrenheit" && currentNumber) {
+            fahrToCels(currentNumber);
+            fahrToKel(currentNumber);
+            outputFahr.textContent = currentNumber;
+            outputError.textContent = "Success!";
+          } else if (currentSelect === "kelvin" && currentNumber) {
+            kelToCels(currentNumber);
+            kelToFahr(currentNumber);
+            outputKel.textContent = currentNumber;
+            outputError.textContent = "Success!";
+          } else {
+            inputNum.focus();
+            outputError.textContent = "Please enter a number!";
+            outputCels.textContent = 0;
+            outputFahr.textContent = 0;
+            outputKel.textContent = 0;
+          }
+        } else {
+          outputError.textContent =
+            "Please select Celsius, Fahrenheit, or Kelvin!";
+        }
+      });
+    </script>
+  </body>
+</html>
